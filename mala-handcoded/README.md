@@ -60,6 +60,22 @@ The ADOL-C implementation additionally requires:
 - ADOL-C development headers and libraries;
 - an MPI C++ compiler such as `mpic++`.
 
+On Ubuntu or Debian systems, the packages required for the ADOL-C examples can usually be installed with:
+
+```bash
+sudo apt update
+sudo apt install -y build-essential make openmpi-bin libopenmpi-dev \
+    libadolc-dev
+```
+
+After these dependencies have been installed, enter a benchmark or application directory and compile the program with the provided `Makefile`:
+
+```bash
+make
+```
+
+If compilation completes successfully, the executable `a.out` is generated in the current directory.
+
 The plotting scripts require Python 3 and common scientific Python packages such as NumPy and Matplotlib. Some plotting workflows may also use `corner`.
 
 ## Build And Run
