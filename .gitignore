@@ -1,0 +1,58 @@
+# Local auxiliary material not included in the main source repository
+/others/
+
+# Build products
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.out
+a.out
+a_single.out
+test.dat
+
+# Hidden local/generated data files with no descriptive name
+.dat
+
+# MALA runtime output directories
+results*/
+rv_chains*/
+
+# MALA runtime output files
+chain*.dat
+grad_chain*.dat
+logpost*.dat
+accept_rate_stacks.chain*
+gaussian_prop.chain*
+swap_sequence.dat
+swap_decision.dat
+swap_events.dat
+swap_stats.dat
+Beta_Values_in_stack.dat
+debug_gaussian_prop
+*.debug_para_boundary
+seed_rank*.dat
+init_parm.dat
+
+# Python and plotting outputs
+__pycache__/
+*.py[cod]
+pic_corner_*.png
+*.pdf
+
+# Editor and local temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+.last_repro_binary_dir
+
+# Local backups
+*.bk
+*.latest
+
+# Large archives should go to GitHub Releases or Git LFS
+*.tar.gz
+*.zip
