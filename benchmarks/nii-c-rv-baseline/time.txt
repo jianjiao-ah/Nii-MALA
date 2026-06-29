@@ -1,0 +1,10 @@
+
+Total: my_rank,i_accumul,i_accumul_accept: 0 20000 3914
+Time spent: 876.917217 in 0 rank
+Total: my_rank,i_accumul,i_accumul_accept: 3 20000 4117
+Time spent: 876.917264 in 3 rank
+Total: my_rank,i_accumul,i_accumul_accept: 1 20000 5064
+Time spent: 876.917183 in 1 rank
+Total: my_rank,i_accumul,i_accumul_accept: 2 20000 3201
+Time spent: 876.917213 in 2 rank
+
