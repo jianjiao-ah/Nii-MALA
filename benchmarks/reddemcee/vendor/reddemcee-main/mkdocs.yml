@@ -1,0 +1,104 @@
+site_name: reddemcee
+site_description: Adaptative Parallel Tempering MCMC in python.
+site_author: Pablo A. Pena R.
+
+repo_url: 'https://github.com/ReddTea/reddemcee/'
+site_url: !ENV READTHEDOCS_CANONICAL_URL
+
+nav:
+  - Home: index.md
+  - User Guide: user-guide/ug-README.md
+  - Tutorials:
+      - Introduction: tutorials_ntbks/tut-README.md
+      #- Quickstart: tutorials/quickstart/quickstart.md
+      - Quickstart: tutorials_ntbks/00_quickstart.ipynb
+      - Fitting a model: tutorials_ntbks/01_fitting_data.ipynb
+      - Temperatures & Adaptation: tutorials_ntbks/02_temperatures.ipynb
+      - Evidence: tutorials_ntbks/03_evidence.ipynb
+      - Parallelization: tutorials_ntbks/04_parallelization.ipynb
+      - Autocorrelation Analysis: tutorials_ntbks/05_autocorrelation_analysis.ipynb
+      - Moves: tutorials_ntbks/06_moves.ipynb
+  - API Reference: api.md
+
+theme:
+  name: material #readthedocs  # material  # readthedocs # mkdocs #
+
+  palette:
+    # Palette toggle for automatic mode
+    - media: "(prefers-color-scheme)"
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+
+    # Palette toggle for light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default 
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    # Palette toggle for dark mode
+    - media: "(prefers-color-scheme: dark)"
+      primary: black
+      accent: indigo
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to system preference 
+
+  features:
+    - header.autohide
+    # favicon: fontawesome/solid/chess-king
+  logo: img/dark/favicon.svg
+  #logo_dark: img/dark/favicon.svg
+  #favicon: img/light/favicon.svg
+  favicon: img/dark/favicon.svg
+
+  icon:
+    repo: fontawesome/brands/github
+  # readthedocs
+  # color_mode: auto
+  # user_color_mode_toggle: true
+  # nav_style: primary
+
+markdown_extensions:
+  - attr_list
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/katex.js
+  - https://unpkg.com/katex@0/dist/katex.min.js
+  - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
+
+extra_css:
+  - https://unpkg.com/katex@0/dist/katex.min.css
+
+plugins:
+  - search
+  - privacy
+  - autorefs
+  - mkdocstrings
+  - mkdocs-jupyter:
+      include_source: true
+      #execute: true
+
+extra:
+  analytics:
+    provider: google
+    property: G-8B8H39TPV5
+  consent:
+    title: Cookie consent
+    actions:
+    - accept
+    - manage
+    description: >- 
+      We use cookies to recognize your repeated visits and preferences, as well
+      as to measure the effectiveness of our documentation and whether users
+      find what they're searching for. With your consent, you're helping us to
+      make our documentation better.
+
+copyright: >
+  Copyright &copy; 2024 - 2026 Pablo A. Pena R. –
+  <a href="#__consent">Change cookie settings</a>

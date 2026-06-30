@@ -1,29 +1,35 @@
 # Nii-MALA
 
-Nii-MALA is an MPI-based implementation of the Metropolis-adjusted Langevin algorithm (MALA) for parallel numerical sampling. This repository keeps the two core implementations at the top level:
+Nii-MALA is an MPI-based implementation of the Metropolis-adjusted Langevin algorithm (MALA) for parallel numerical sampling. The core implementation is kept in `src/`; the accompanying test cases and benchmark samplers are included only to support verification, reproduction, and comparison.
 
-- `mala-adolc/`: MALA implementation using ADOL-C automatic differentiation.
-- `mala-handcoded/`: MALA implementation using manually coded derivatives.
-
-The two directories contain matching example models so the automatic-differentiation and hand-coded-gradient versions can be compared directly.
+- `src/`: primary Nii-MALA implementation using ADOL-C automatic differentiation.
+- `test/mala-adolc/`: ADOL-C test cases for the Nii-MALA implementation.
+- `test/mala-handcoded/`: matching test cases using manually coded derivatives.
+- `benchmarks/`: external or reference comparison programs used for benchmark runs.
 
 ## Directory Layout
 
 ```text
 .
-├── mala-adolc/
-│   ├── bimodal_targets_2d/
-│   ├── gaussian_15d/
-│   └── rv_8d/
-├── mala-handcoded/
-│   ├── bimodal_targets_2d/
-│   ├── gaussian_15d/
-│   └── rv_8d/
+├── src/
+├── test/
+│   ├── mala-adolc/
+│   │   ├── bimodal_targets_2d/
+│   │   ├── gaussian_15d/
+│   │   └── rv_8d/
+│   └── mala-handcoded/
+│       ├── bimodal_targets_2d/
+│       ├── gaussian_15d/
+│       └── rv_8d/
+├── benchmarks/
+│   ├── Nii-C/
+│   ├── ptemcee/
+│   └── reddemcee/
 ├── LICENSE
 └── README.md
 ```
 
-Auxiliary comparison files are kept outside the main tracked source tree. Local folders such as `others/` are ignored by git and should only be uploaded separately if needed.
+The benchmark directories are provided for comparison with other samplers and are not required to build or run the core Nii-MALA code. Local auxiliary material such as `others/` is ignored by git and should only be uploaded separately if needed. Large benchmark dependencies and generated outputs are also ignored.
 
 ## Model Directory Contents
 
@@ -41,7 +47,7 @@ Each model directory is self-contained and usually includes:
 
 ## Included Examples
 
-The repository includes paired ADOL-C and hand-coded versions of:
+The test suite includes paired ADOL-C and hand-coded versions of:
 
 - `bimodal_targets_2d`: two-dimensional bimodal target distribution.
 - `gaussian_15d`: 15-dimensional Gaussian target distribution.
@@ -60,7 +66,7 @@ The ADOL-C implementation additionally requires:
 - ADOL-C development headers and libraries;
 - an MPI C++ compiler such as `mpic++`.
 
-On Ubuntu or Debian systems, the packages required for the ADOL-C examples can usually be installed with:
+On Ubuntu or Debian systems, the packages required for the ADOL-C examples can usually be installed with the following commands. For other systems, use the equivalent packages from the system package manager or vendor documentation:
 
 ```bash
 sudo apt update
@@ -68,7 +74,7 @@ sudo apt install -y build-essential make openmpi-bin libopenmpi-dev \
     libadolc-dev
 ```
 
-After these dependencies have been installed, enter a benchmark or application directory and compile the program with the provided `Makefile`:
+After these dependencies have been installed, enter `src/` or one of the test model directories and compile the program with the provided `Makefile`:
 
 ```bash
 make
@@ -85,7 +91,7 @@ Build and run one model from inside its own directory.
 Hand-coded derivative version:
 
 ```bash
-cd mala-handcoded/bimodal_targets_2d
+cd test/mala-handcoded/bimodal_targets_2d
 make
 mpirun -np 4 ./a.out
 ```
@@ -93,7 +99,7 @@ mpirun -np 4 ./a.out
 ADOL-C version:
 
 ```bash
-cd mala-adolc/bimodal_targets_2d
+cd test/mala-adolc/bimodal_targets_2d
 make
 mpirun -np 4 ./a.out
 ```
@@ -119,12 +125,12 @@ To adapt the framework to a new target distribution, start from the closest exis
 - `input.ini` for dimensionality, chain length, temperature settings, proposal step sizes, output directory, and saving behavior.
 - model data files and `data_loader.c` if the model depends on external data.
 
-## Notes For GitHub Upload
+## Generated Files
 
-The repository is organized so that `git add .` tracks the two main program directories, `README.md`, and `LICENSE`. Generated binaries, object files, runtime outputs, Python caches, editor swap files, and local auxiliary comparison folders are ignored by `.gitignore`.
+Generated binaries, object files, runtime outputs, Python virtual environments, wheel caches, HDF5 files, Python caches, editor swap files, and local auxiliary folders are intentionally excluded from version control.
 
-Large comparison archives such as `ptemcee.tar.gz` or `reddemcee.tar.gz` should not be committed directly. If they need to be shared publicly, put them in GitHub Releases or manage them with Git LFS.
+Large comparison archives and offline dependency bundles such as wheel directories should be distributed through GitHub Releases or managed with Git LFS rather than committed directly to the repository.
 
 ## License
 
-This project is distributed under the GNU General Public License v3.0. See `LICENSE` for the full license text.
+The Nii-MALA source code is distributed under the GNU General Public License v3.0. See `LICENSE` for the full license text. Third-party or reference benchmark components under `benchmarks/` retain their own license notices where provided.
