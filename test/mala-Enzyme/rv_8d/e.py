@@ -4,7 +4,7 @@ import numpy as np
 fname_ch = "./rv_chains/chain7.dat"
 
 # Number of burn-in rows
-skipnum = 500000
+skipnum = 600000
 
 # Chain file column order:
 # 0: P

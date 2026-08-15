@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <sys/stat.h>
+#include <errno.h>
 
 
 #define DEST_SIZE 100
@@ -391,15 +392,20 @@ int  make_dir(char *path)
 {
     if (mkdir(path, 0755) == -1)
     {
-        printf("\nWARNING: dir: %s exists!\n", path);
-        printf("-------  may overwrite previous results!\n");
-        printf("-------  MSG from readin.c.\n");
-        printf("\n");
-        //
+        if (errno == EEXIST)
+        {
+            fprintf(stderr,
+                    "ERROR: results_dir '%s' already exists; refusing to append "
+                    "to a previous run.\n",
+                    path);
+        }
+        else
+        {
+            fprintf(stderr, "ERROR: cannot create results_dir '%s': %s\n",
+                    path, strerror(errno));
+        }
         return 1;
-        //
     }
-    //
     return 0;
 }
 

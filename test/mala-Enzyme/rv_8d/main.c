@@ -108,8 +108,17 @@ int main(int argc, char *argv[])
     // Read the input parameters (every process should do that to load global parameters).
     read_input_ini("input.ini"); 
     // Check_and_make results_dir.
-    if( my_rank == root_rank ) { make_dir(results_dir); }
-    //
+    int results_dir_error = 0;
+    if (my_rank == root_rank)
+    {
+        results_dir_error = make_dir(results_dir);
+    }
+    MPI_Bcast(&results_dir_error, 1, MPI_INT, root_rank, MPI_COMM_WORLD);
+    if (results_dir_error)
+    {
+        MPI_Finalize();
+        return 1;
+    }
     
     /////////////////////////////////////////////////////
     // Set a rolling random seed

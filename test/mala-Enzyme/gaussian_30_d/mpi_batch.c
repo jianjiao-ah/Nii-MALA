@@ -18,8 +18,6 @@ double iter_batch_mala(double **chain_IterParm, double *ptr_sigma_prop, int n_it
 //
 // ...save the batch: save the chain selected (original chain file)
 int save_the_batch(double **chain_IterParm, int n_iter_a_batch, char *path, int i_rank, double *logpost, int *accumul, int *accumul_accept);
-// ...save gradients for each sampled state into a separate file
-int save_grad_batch(double **grad_chain_IterParmdx, int n_iter_a_batch, char *path, int i_rank);
 //
 // ...save the details of the all the sampled chain(including abandoned ones), logll, logpri.
 int save_log_posterior(double *ptr_one_chain, double logll_tempered, double logprior,char *path, int i_rank);
@@ -163,12 +161,6 @@ double iter_batch_mala(double **chain_IterParm, double *ptr_sigma_prop, int n_it
     double *logpost;
     logpost = alloc_1d_double(n_iter_a_batch);
     //
-    /*
-    // gradient of log posterior for each saved chain in this batch
-    double **grad_chain_IterParmdx;
-    grad_chain_IterParmdx = alloc_2d_double(n_iter_a_batch, N_parm);
-    */
-    //
     // the logpost of the final chain to pass out
     double logpost_final;
     //
@@ -304,13 +296,6 @@ double iter_batch_mala(double **chain_IterParm, double *ptr_sigma_prop, int n_it
                 grad_old[j] = grad_new[j];
             }
         }
-        /*
-        // store gradient for current chain state
-        for (int j=0; j<N_parm; j++)
-        {
-            grad_chain_IterParmdx[i][j] = grad_old[j];
-        }
-        */
         // 
         ///////////////////////////////
         // ...save all the proposaed chains (including abandaned)
@@ -335,9 +320,6 @@ double iter_batch_mala(double **chain_IterParm, double *ptr_sigma_prop, int n_it
     {
        
         save_the_batch(chain_IterParm, n_iter_a_batch, results_dir, i_rank, logpost, accumul, accumul_accept);
-        /*
-        save_grad_batch(grad_chain_IterParmdx, n_iter_a_batch, results_dir, i_rank);
-        */
     }
     //
     ///////////////////
@@ -360,11 +342,6 @@ double iter_batch_mala(double **chain_IterParm, double *ptr_sigma_prop, int n_it
     //
     free_1d_double(logpost);
     logpost = NULL;
-    //
-    /*
-    free_2d_double(grad_chain_IterParmdx);
-    grad_chain_IterParmdx = NULL;
-    */
     //
     free_1d_int(accumul_accept);
     accumul_accept = NULL;
@@ -533,36 +510,6 @@ int save_the_batch(double **chain_IterParm, int n_iter_a_batch, char *path, int 
 }
 
 
-int save_grad_batch(double **grad_chain_IterParmdx, int n_iter_a_batch, char *path, int i_rank)
-{
-    FILE *out;
-    //
-    // set fnames for gradient file, e.g. results_dir/grad_chain0.dat
-    char fname[Fout_Len];
-    snprintf(fname, sizeof fname, "%s%s%s%s%d%s", path, "/", "grad_", FoutPre, i_rank, FoutSuf);
-    //
-    if ((out = fopen(fname, "a")) == NULL)
-    {
-        fprintf(stderr, "Can't create gradient output file!\n");
-        exit(3);
-    }
-    //
-    for (int i = 0; i < n_iter_a_batch; i++)
-    {
-        for (int j = 0; j < N_parm; j++)
-        {
-            fprintf(out, "%.12e", grad_chain_IterParmdx[i][j]);
-            fprintf(out, "  ");
-        }
-        fprintf(out, "\n");
-    }
-    //
-    if (fclose(out) != 0)
-        fprintf(stderr, "Error in closing gradient file!\n");
-    //
-    return 0;
-}
-
 int do_mala_propose(double *ptr_one_chain_old, double *ptr_one_chain_new, double *ptr_sigma_prop, double *grad_old, double logpost_old)
 {
 
@@ -663,3 +610,4 @@ double calc_mala_H(double *ptr_one_chain_old, double *ptr_one_chain_new,
 
     return H;
 }
+

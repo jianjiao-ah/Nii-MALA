@@ -20,7 +20,6 @@ int mpi_static_sigma_stack(MPI_Status status, int my_rank, int n_ranks, int root
 // working 
 // loop A
 
-
 // collect sigma_prop at root
 int mpi_gather_sigma_prop_root(MPI_Status status, int my_rank, int n_ranks, int root_rank, int slavereturn_tag, double **sigma_RanksParm_root, double *ptr_sigma_prop);
 //
@@ -35,9 +34,6 @@ int save_sigma_gauss_prop(double *ptr_sigma_prop, int i_rank);
 // NOTE: ptr_i_accumul, ptr_i_accumul_accept are separately updated in each rank (they have the same ptr_i_accumul, but different ptr_i_accumul_accept
 int mpi_entire_flow(MPI_Status status, int my_rank, int n_ranks, int root_rank, int rootsent_tag, int slavereturn_tag, double **transit_BetaParm_root, int n_iter_a_stack, int n_iter_a_batch_base, int n_iter_a_batch_rand, unsigned i_save_begin, int nline_data, double *data_NlineNdim, double *ptr_sigma_prop, unsigned *ptr_i_accumul, unsigned *ptr_i_accumul_accept, double *logpost_allranks_root, int N_iter, int n_iter_in_tune, double ar_ok_lower, double ar_ok_upper, double **sigma_RanksParm_root, double *running_Beta_Values, double **transit_BetaParmdx_root)
 {    
-    (void)n_iter_in_tune;
-    (void)ar_ok_lower;
-    (void)ar_ok_upper;
 
 
     int save_debug = 0;
@@ -46,6 +42,9 @@ int mpi_entire_flow(MPI_Status status, int my_rank, int n_ranks, int root_rank, 
     unsigned n_accept_old = 0;
     unsigned n_accept_now = 0;
     double accept_rate_a_stack = 0;
+    (void)n_iter_in_tune;
+    (void)ar_ok_lower;
+    (void)ar_ok_upper;
 
     ///////////////////////
     // variales needed in tune

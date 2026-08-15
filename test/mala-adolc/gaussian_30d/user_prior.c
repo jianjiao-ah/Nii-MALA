@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define DEST_SIZE 1024
+#define DEST_SIZE 100
 
 // NOTE: the description of all parameters starts from line 714
 
@@ -335,6 +335,7 @@ double prior_para(double p_min, double p_max)
 double log_prior(double *ptr_one_chain)
 {
     (void)ptr_one_chain;
+    //double para_tmp;
     //
 
     //

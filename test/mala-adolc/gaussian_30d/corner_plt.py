@@ -11,7 +11,7 @@ font = {'family' : 'serif', #monospace
 
 n_para = 15
 ndim = n_para
-skipnum = 100000 #00000
+skipnum = 200000 #00000
 
 fname_ch = "%s%s" % ("./results082900/", "chain3.dat")
 #fname_ch = "%s%s" % ("./fake3/", "chain4.dat")
@@ -29,23 +29,23 @@ print(m,n)
 
 
 figure = corner.corner(i_ch,
-        labels = [
-    r"$x1$",
-    r"$x2$",
-    r"$x3$",
-    r"$x4$",
-    r"$x5$",
-    r"$x6$",
-    r"$x7$",
-    r"$x8$",
-    r"$x9$",
-    r"$x10$",
-    r"$x11$",
-    r"$x12$",
-    r"$c133$",
-    r"$x14$",
-    r"$x15$",
-            ],
+  labels = [
+    r"$x_1$",
+    r"$x_2$",
+    r"$x_3$",
+    r"$x_4$",
+    r"$x_5$",
+    r"$x_6$",
+    r"$x_7$",
+    r"$x_8$",
+    r"$x_9$",
+    r"$x_{10}$",
+    r"$x_{11}$",
+    r"$x_{12}$",
+    r"$c_{133}$",
+    r"$x_{14}$",
+    r"$x_{15}$",
+],
         label_kwargs={"fontsize": 14},
         quantiles=[0.16, 0.5, 0.84],
         show_titles=True,

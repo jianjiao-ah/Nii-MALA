@@ -2,10 +2,12 @@
 
 Nii-MALA is an MPI-based implementation of the Metropolis-adjusted Langevin algorithm (MALA) for parallel numerical sampling. The core implementation is kept in `src/`; the accompanying test cases and benchmark samplers are included only to support verification, reproduction, and comparison.
 
-- `src/`: primary Nii-MALA implementation using ADOL-C automatic differentiation.
-- `test/mala-adolc/`: ADOL-C test cases for the Nii-MALA implementation.
-- `test/mala-handcoded/`: matching test cases using manually coded derivatives.
+- `src/`: original Nii-MALA implementation using ADOL-C automatic differentiation.
+- `test/mala-Enzyme/`: current test cases using Enzyme-generated gradients instead of manually written derivatives.
+- `test/mala-adolc/`: matching ADOL-C baselines for comparison.
 - `benchmarks/`: external or reference comparison programs used for benchmark runs.
+
+The principal changes in this revision are the introduction of Enzyme automatic differentiation and the replacement of the former 15-dimensional Gaussian example with a 30-dimensional Gaussian target.
 
 ## Directory Layout
 
@@ -13,13 +15,13 @@ Nii-MALA is an MPI-based implementation of the Metropolis-adjusted Langevin algo
 .
 ├── src/
 ├── test/
-│   ├── mala-adolc/
+│   ├── mala-Enzyme/
 │   │   ├── bimodal_targets_2d/
-│   │   ├── gaussian_15d/
+│   │   ├── gaussian_30_d/
 │   │   └── rv_8d/
-│   └── mala-handcoded/
+│   └── mala-adolc/
 │       ├── bimodal_targets_2d/
-│       ├── gaussian_15d/
+│       ├── gaussian_30d/
 │       └── rv_8d/
 ├── benchmarks/
 │   ├── Nii-C/
@@ -47,24 +49,27 @@ Each model directory is self-contained and usually includes:
 
 ## Included Examples
 
-The test suite includes paired ADOL-C and hand-coded versions of:
+The test suite includes Enzyme and ADOL-C versions of:
 
 - `bimodal_targets_2d`: two-dimensional bimodal target distribution.
-- `gaussian_15d`: 15-dimensional Gaussian target distribution.
+- `gaussian_30_d` / `gaussian_30d`: 30-dimensional Gaussian target distribution.
 - `rv_8d`: 8-parameter radial-velocity model using `51peg_lick.vels`.
 
 ## Dependencies
 
-The hand-coded implementation requires:
+All implementations require:
 
 - an MPI C compiler such as `mpicc`;
+- an MPI C++ compiler such as `mpic++`;
 - OpenMPI or another compatible MPI implementation;
+- a C/C++ build toolchain and GNU Make;
 - the standard C math library.
 
-The ADOL-C implementation additionally requires:
+The ADOL-C baseline additionally requires:
 
 - ADOL-C development headers and libraries;
-- an MPI C++ compiler such as `mpic++`.
+
+The Enzyme implementation additionally requires mutually compatible LLVM, Clang, `opt`, and Enzyme LLVM pass-plugin builds. This repository is configured and tested with LLVM 19 and Enzyme v0.0.289. See [ENZYME.md](ENZYME.md) for installation, verification, and project-specific usage.
 
 On Ubuntu or Debian systems, the packages required for the ADOL-C examples can usually be installed with the following commands. For other systems, use the equivalent packages from the system package manager or vendor documentation:
 
@@ -88,18 +93,25 @@ The plotting scripts require Python 3 and common scientific Python packages such
 
 Build and run one model from inside its own directory.
 
-Hand-coded derivative version:
+Enzyme version:
 
 ```bash
-cd test/mala-handcoded/bimodal_targets_2d
+cd test/mala-Enzyme/gaussian_30_d
 make
 mpirun -np 4 ./a.out
 ```
 
-ADOL-C version:
+If Enzyme or LLVM is installed elsewhere, override the paths without editing the Makefile:
 
 ```bash
-cd test/mala-adolc/bimodal_targets_2d
+make ENZYME_CLANG=/path/to/clang++ ENZYME_OPT=/path/to/opt \
+     ENZYME_PLUGIN=/path/to/LLVMEnzyme-19.so
+```
+
+Matching ADOL-C baseline:
+
+```bash
+cd test/mala-adolc/gaussian_30d
 make
 mpirun -np 4 ./a.out
 ```
@@ -120,7 +132,7 @@ python3 corner_plt.py
 
 To adapt the framework to a new target distribution, start from the closest existing model directory and modify:
 
-- `user_logll_grad.c` or `user_logll_grad.cpp` for the target likelihood and gradient.
+- `user_logll_grad.cpp` for the target log-likelihood and Enzyme autodiff entry point.
 - `user_prior.c` for prior ranges and prior values.
 - `input.ini` for dimensionality, chain length, temperature settings, proposal step sizes, output directory, and saving behavior.
 - model data files and `data_loader.c` if the model depends on external data.

@@ -320,7 +320,6 @@ double iter_batch_mala(double **chain_IterParm, double *ptr_sigma_prop, int n_it
     {
        
         save_the_batch(chain_IterParm, n_iter_a_batch, results_dir, i_rank, logpost, accumul, accumul_accept);
-        
     }
     //
     ///////////////////

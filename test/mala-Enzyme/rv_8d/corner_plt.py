@@ -12,7 +12,7 @@ font = {
 
 
 n_para = 8
-burn_iter = 1000000
+burn_iter = 500000
 thin = 1
 fname_ch = "./rv_chains/chain7.dat"
 
