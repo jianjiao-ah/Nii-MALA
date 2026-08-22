@@ -90,13 +90,14 @@ Choose one Enzyme example:
 ```bash
 cd test/mala-Enzyme/gaussian_30_d
 make
-mpirun -np 4 ./a.out
+bash mjob.sh
 ```
 
 The same process applies to:
 
 ```text
 test/mala-Enzyme/bimodal_targets_2d
+test/mala-Enzyme/gaussian_15d
 test/mala-Enzyme/gaussian_30_d
 test/mala-Enzyme/rv_8d
 ```

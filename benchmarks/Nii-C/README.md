@@ -8,3 +8,11 @@ Models that work with Nii-C v 1.0.0: fit_orbit,  hier_R
 
 The Nii-C code paper: Jin, S., Jiang, W. X., & Wu, D. H. 2024, accepted.
 
+## Build and Run
+
+```bash
+make
+bash mjob.sh
+```
+
+`mjob.sh` reads `N_beta` from `input.ini` and launches the corresponding number of MPI processes.

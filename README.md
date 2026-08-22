@@ -7,7 +7,7 @@ Nii-MALA is an MPI-based implementation of the Metropolis-adjusted Langevin algo
 - `test/mala-adolc/`: matching ADOL-C baselines for comparison.
 - `benchmarks/`: external or reference comparison programs used for benchmark runs.
 
-The principal changes in this revision are the introduction of Enzyme automatic differentiation and the replacement of the former 15-dimensional Gaussian example with a 30-dimensional Gaussian target.
+The repository provides Enzyme and ADOL-C implementations for representative sampling problems, together with comparison programs and lightweight analysis scripts.
 
 ## Directory Layout
 
@@ -17,10 +17,12 @@ The principal changes in this revision are the introduction of Enzyme automatic 
 ├── test/
 │   ├── mala-Enzyme/
 │   │   ├── bimodal_targets_2d/
+│   │   ├── gaussian_15d/
 │   │   ├── gaussian_30_d/
 │   │   └── rv_8d/
 │   └── mala-adolc/
 │       ├── bimodal_targets_2d/
+│       ├── gaussian_15d/
 │       ├── gaussian_30d/
 │       └── rv_8d/
 ├── benchmarks/
@@ -52,8 +54,11 @@ Each model directory is self-contained and usually includes:
 The test suite includes Enzyme and ADOL-C versions of:
 
 - `bimodal_targets_2d`: two-dimensional bimodal target distribution.
+- `gaussian_15d`: 15-dimensional Gaussian target distribution.
 - `gaussian_30_d` / `gaussian_30d`: 30-dimensional Gaussian target distribution.
 - `rv_8d`: 8-parameter radial-velocity model using `51peg_lick.vels`.
+
+The benchmark folders include scripts for chain conversion, ESS reporting, and corner plots.
 
 ## Dependencies
 
@@ -91,14 +96,14 @@ The plotting scripts require Python 3 and common scientific Python packages such
 
 ## Build And Run
 
-Build and run one model from inside its own directory.
+Build and run each program from its own directory. The supplied `mjob.sh` reads `N_beta` from `input.ini` and launches the matching number of MPI processes.
 
-Enzyme version:
+Enzyme MALA:
 
 ```bash
 cd test/mala-Enzyme/gaussian_30_d
 make
-mpirun -np 4 ./a.out
+bash mjob.sh
 ```
 
 If Enzyme or LLVM is installed elsewhere, override the paths without editing the Makefile:
@@ -108,17 +113,19 @@ make ENZYME_CLANG=/path/to/clang++ ENZYME_OPT=/path/to/opt \
      ENZYME_PLUGIN=/path/to/LLVMEnzyme-19.so
 ```
 
-Matching ADOL-C baseline:
+ADOL-C MALA:
 
 ```bash
 cd test/mala-adolc/gaussian_30d
 make
-mpirun -np 4 ./a.out
+bash mjob.sh
 ```
 
-The sample run scripts can also be used after checking the MPI process count and local environment:
+Nii-C:
 
 ```bash
+cd benchmarks/Nii-C
+make
 bash mjob.sh
 ```
 
